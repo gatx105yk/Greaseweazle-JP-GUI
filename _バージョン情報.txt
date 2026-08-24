@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+# exe に埋め込むバージョン情報（PyInstaller の --version-file に渡す）。
+#
+# これが空だと「正体不明の実行ファイル」に見え、ウイルス対策ソフトの
+# 機械学習判定が疑う材料になる。正規のソフトはほぼ全て持っている情報なので、
+# 埋めておく。（誤検知が必ず消えるわけではない）
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 9, 0, 0),
+    prodvers=(1, 9, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '041104b0',                      # 日本語(0x411) / Unicode(1200)
+          [StringStruct('CompanyName', 'gatx105yk'),
+           StringStruct('FileDescription', 'Greaseweazle かんたんツール（フロッピー読み取り専用）'),
+           StringStruct('FileVersion', '1.9.0.0'),
+           StringStruct('InternalName', 'GreaseweazleTool'),
+           StringStruct('LegalCopyright', 'Copyright (c) 2026 gatx105yk. MIT License.'),
+           StringStruct('OriginalFilename', 'GreaseweazleTool.exe'),
+           StringStruct('ProductName', 'Greaseweazle JP GUI'),
+           StringStruct('ProductVersion', '1.9.0.0'),
+           StringStruct('Comments', 'https://github.com/gatx105yk/Greaseweazle-JP-GUI')])
+      ]),
+    VarFileInfo([VarStruct('Translation', [0x411, 1200])])
+  ]
+)

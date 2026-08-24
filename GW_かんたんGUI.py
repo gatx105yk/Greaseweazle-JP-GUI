@@ -215,6 +215,16 @@ class App(tk.Tk):
         st.configure("TLabelframe.Label", font=self.font_big)
         st.configure("Big.TButton", font=("Yu Gothic UI", 11, "bold"), padding=8)
 
+    def _cb_width(self, texts):
+        """Combobox の幅を、文字数ではなく実際の描画幅から決める。
+        width= は「フォントの文字数」単位なので、日本語（1文字が2文字分の幅）を
+        len() で数えると必ず足りずに右端が切れる。"""
+        import tkinter.font as _tkf
+        f = _tkf.Font(font=self.font_ui)
+        need = max(f.measure(t) for t in texts)
+        unit = max(1, f.measure("0"))
+        return need // unit + 3
+
     def _build(self):
         pad = dict(padx=10, pady=5)
 
@@ -231,7 +241,8 @@ class App(tk.Tk):
         f1.pack(fill="x", **pad)
         row = ttk.Frame(f1); row.pack(fill="x", padx=8, pady=8)
         ttk.Label(row, text="ドライブ指定:").pack(side="left")
-        self.cb_drive = ttk.Combobox(row, state="readonly", width=42,
+        self.cb_drive = ttk.Combobox(row, state="readonly",
+                                     width=self._cb_width([d[0] for d in DRIVES]),
                                      values=[d[0] for d in DRIVES], font=self.font_ui)
         self.cb_drive.current(1)
         self.cb_drive.pack(side="left", padx=8)
@@ -269,11 +280,7 @@ class App(tk.Tk):
         # フォーマット欄の幅は、実際のフォントで測って決める。
         # len() は日本語を1文字と数えるため、そのまま使うと足りずに文字が潰れる。
         # （最長の「自動判別（PC/AT系のみ・PC-98不可）」は len=19 だが表示幅は34相当）
-        import tkinter.font as _tkf
-        _f = _tkf.Font(font=self.font_ui)
-        _need = max(_f.measure(x[0]) for x in FORMATS)
-        _unit = max(1, _f.measure("0"))
-        _fmt_w = _need // _unit + 3
+        _fmt_w = self._cb_width([x[0] for x in FORMATS])
 
         r4 = ttk.Frame(f3); r4.pack(fill="x", padx=28, pady=(6, 2))
         ttk.Label(r4, text="フォーマット:").pack(side="left")

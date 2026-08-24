@@ -1,0 +1,11 @@
+# Greaseweazle かんたんツール v1.9  SHA-256
+#
+# 確認方法（PowerShell）:
+#   Get-FileHash .\<ファイル名> -Algorithm SHA256
+
+42dc8922ff6ffbe125f1bf7110e6785235adf8f95cc9900a722e4f1d69fb442e  Greaseweazle-かんたんツール-v1.9-source.zip
+2479b6582c2ceef2a861c7aa039be51774fbefc67fc3c377e2322a4114863da6  Greaseweazle-かんたんツール-v1.9.zip
+
+# zip の中の実行ファイル（VirusTotal に提出したものと同一）
+6bf65a1cbfdd4d639c4d4675bd1f9b22e402302db95e3595d77806c6c9971624  GreaseweazleTool.exe
+# https://www.virustotal.com/gui/file/6bf65a1cbfdd4d639c4d4675bd1f9b22e402302db95e3595d77806c6c9971624

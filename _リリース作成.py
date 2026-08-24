@@ -20,6 +20,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUI = os.path.join(HERE, "GW_かんたんGUI.py")
 ICON = os.path.join(HERE, "icon.ico")
+VERINFO = os.path.join(HERE, "_バージョン情報.txt")
 GWDIR = "greaseweazle-1.23"
 WORK = os.path.join(HERE, "_作業")
 OUTDIR = os.path.join(HERE, "_配布")
@@ -32,6 +33,8 @@ SRC_FILES = [
     "ドライブ番号スイープ.bat", "ヘッド移動テスト.bat",
     "5インチ_通電テスト.bat", "LED選択チェック.bat",
     "icon.ico", "README.md", "LICENSE",
+    # 自分で exe をビルドし直せるように、作成手順そのものを同梱する
+    "_リリース作成.py", "_バージョン情報.txt",
 ]
 # exe版に入れるもの（exe と _internal は別途コピー）
 EXE_FILES = ["README.md", "LICENSE"]
@@ -45,12 +48,27 @@ def version():
 
 
 def build_exe():
-    """PyInstaller で onedir の exe を作る。戻り値は dist の中のフォルダ。"""
+    """PyInstaller で onedir の exe を作る。戻り値は dist の中のフォルダ。
+
+    --use-dist <フォルダ> を付けると、ビルドせずにそのフォルダの
+    GreaseweazleTool.exe と _internal をそのまま使う。
+    PyInstaller は同じソースからでも毎回違うバイナリを作るため、
+    VirusTotal に出した exe をそのまま配りたい時に使う。"""
+    if "--use-dist" in sys.argv:
+        d = sys.argv[sys.argv.index("--use-dist") + 1]
+        if not os.path.isfile(os.path.join(d, "GreaseweazleTool.exe")):
+            sys.exit("--use-dist の中に GreaseweazleTool.exe がありません: " + d)
+        print("exe は作り直さず、既存のものを使います:")
+        print("  " + d)
+        return d
     entry = os.path.join(WORK, "GreaseweazleTool.py")
     shutil.copyfile(GUI, entry)          # exe の名前を決めるためファイル名を変える
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--windowed",
            "--name", "GreaseweazleTool",
            "--icon", ICON,
+           # バージョン情報が空の exe は「正体不明」に見え、
+           # ウイルス対策ソフトの機械学習判定に引っかかりやすい
+           "--version-file", VERINFO,
            "--add-data", ICON + os.pathsep + ".",
            "--distpath", os.path.join(WORK, "dist"),
            "--workpath", os.path.join(WORK, "work"),
@@ -98,6 +116,8 @@ def main():
     shutil.copytree(os.path.join(HERE, GWDIR), os.path.join(dst, GWDIR))
     shutil.copyfile(os.path.join(HERE, "_リリース素材", "はじめにお読みください_source.txt"),
                     os.path.join(dst, "はじめにお読みください.txt"))
+    shutil.copytree(os.path.join(HERE, "_リリース素材"),
+                    os.path.join(dst, "_リリース素材"))
     zs = os.path.join(OUTDIR, name_s + ".zip")
     n = zipdir(dst, zs, name_s)
     print("  ソース版  %s  (%d ファイル / %.1f MB)" % (os.path.basename(zs), n,
