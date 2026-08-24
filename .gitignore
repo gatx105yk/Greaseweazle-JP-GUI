@@ -1,0 +1,21 @@
+# ---- 同梱しないもの ----
+
+# Greaseweazle Host Tools（Keir Fraser氏 / Unlicense）
+# 版番号に依存しない作りなので、好きな版を展開して置けば動く。
+# 配布zipには同梱済み。README の「インストール」を参照。
+greaseweazle-*/
+
+# ---- 作業中に出るもの ----
+_作業/
+__pycache__/
+*.pyc
+gw_gui.log
+
+# ---- 吸い出したディスクは絶対に入れない ----
+dumps/
+*.scp
+*.d88
+*.img
+*.hdm
+*.hfe
+*.raw

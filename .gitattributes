@@ -1,0 +1,17 @@
+# 既定は LF（リポジトリ内）
+* text=auto eol=lf
+
+# Windows のバッチと同梱テキストは CRLF で固定する。
+# LF のみだと cmd が行を正しく切らないことがあり、
+# 日本語テキストは cp932 のまま Windows 標準アプリで読ませたいため。
+*.bat text eol=crlf
+*.txt text eol=crlf
+
+# 改行変換されると壊れるもの
+*.ico binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.scp binary
+*.d88 binary
+*.img binary
